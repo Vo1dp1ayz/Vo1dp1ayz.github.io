@@ -208,7 +208,10 @@
         const grid = document.getElementById("repo-grid");
         for (const r of repos.slice(0, 6)) {
           const a = document.createElement("a");
-          a.className = "repo"; a.href = r.html_url;
+          a.className = "repo";
+          // open the live site when the project has one (only on GitHub Pages), otherwise the code
+          const live = /^https:\/\/vo1dp1ayz\.github\.io\//i.test(r.homepage || "") ? r.homepage : "";
+          a.href = live || r.html_url;
           const cover = document.createElement("div");
           cover.className = "repo-cover"; cover.setAttribute("aria-hidden", "true");
           cover.textContent = r.name;
@@ -216,7 +219,7 @@
           const name = document.createElement("h4"); name.textContent = r.name;
           const desc = document.createElement("p"); desc.textContent = r.description || "No description yet.";
           const meta = document.createElement("span"); meta.className = "repo-meta";
-          meta.textContent = [r.language, r.stargazers_count ? `★ ${r.stargazers_count}` : ""].filter(Boolean).join("  ·  ");
+          meta.textContent = [live ? "Live site ↗" : "", r.language, r.stargazers_count ? `★ ${r.stargazers_count}` : ""].filter(Boolean).join("  ·  ");
           body.append(name, desc, meta); a.append(cover, body); grid.append(a);
         }
         document.getElementById("more-work").hidden = false;
