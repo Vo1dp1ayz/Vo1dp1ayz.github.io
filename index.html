@@ -64,7 +64,42 @@
         </div>
       </article>
 
-      <article class="project project-flip reveal">
+      <article class="project project-flip reveal" id="rice">
+        <div class="project-media">
+          <div class="screen">
+            <img class="on" src="img/rice-desktop.webp" width="1920" height="1080" alt="My Linux desktop: a dark nebula wallpaper, gray icons and a see-through music app window" loading="lazy">
+            <img src="img/rice-menu.webp" width="1240" height="814" alt="A full-screen app menu with matching gray icons over the nebula wallpaper" loading="lazy">
+            <img src="img/rice-files.webp" width="1225" height="804" alt="A see-through file manager window with dark folder icons" loading="lazy">
+            <img src="img/rice-terminal.webp" width="1400" height="700" alt="A see-through terminal window with a leaf logo and system info" loading="lazy">
+          </div>
+          <div class="screen-neck" aria-hidden="true"></div>
+          <div class="screen-foot" aria-hidden="true"></div>
+          <div class="screen-tabs" role="group" aria-label="Choose a picture">
+            <button type="button" aria-pressed="true">Desktop</button>
+            <button type="button" aria-pressed="false">App menu</button>
+            <button type="button" aria-pressed="false">File manager</button>
+            <button type="button" aria-pressed="false">Terminal</button>
+          </div>
+        </div>
+        <div class="project-text">
+          <p class="kind">Desktop setup · Linux &amp; KDE Plasma</p>
+          <h3>My Linux desktop</h3>
+          <p>My own computer, customized to look the way I want. Linux fans call this a "rice": one dark, monochrome style across the whole desktop.</p>
+          <ul class="features">
+            <li>See-through glass windows</li>
+            <li>Full-screen app menu with matching gray icons</li>
+            <li>Terminal with a custom logo</li>
+            <li>Floating bars on every side of the screen</li>
+            <li>Windows shatter when they close</li>
+          </ul>
+          <div class="links">
+            <a class="link" href="https://github.com/Vo1dp1ayz/linux-rice">View on GitHub <span aria-hidden="true">→</span></a>
+            <a class="link" id="rice-full" href="img/rice-desktop.webp">See it full size <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
         <div class="project-media">
           <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-cafe/" aria-label="Open the Sunday Crumb sample website">
             <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>sunday-crumb</b></span>
@@ -87,7 +122,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project project-flip reveal">
         <div class="project-media">
           <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-barbershop/" aria-label="Open the Northside Cuts sample website">
             <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>northside-cuts</b></span>
@@ -110,7 +145,7 @@
         </div>
       </article>
 
-      <article class="project project-flip reveal">
+      <article class="project reveal">
         <div class="project-media spark-media">
           <div class="spark-card">
             <img src="img/sparkbridge-icon.png" width="80" height="80" alt="SparkBridge icon">
@@ -244,7 +279,7 @@
       document.querySelectorAll(".site-view").forEach(function (v) {
         new ResizeObserver(function () { v.style.setProperty("--s", v.clientWidth / 1280); }).observe(v);
       });
-      const FEATURED = ["dropbeat", "sparkbridge", "sample-barbershop", "sample-cafe"];  // already shown above, by hand
+      const FEATURED = ["dropbeat", "sparkbridge", "sample-barbershop", "sample-cafe", "linux-rice"];  // already shown above, by hand
       try {
         const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`);
         if (!res.ok) return;  // GitHub busy or offline: the section just stays hidden
@@ -274,6 +309,22 @@
         document.getElementById("more-work").hidden = false;
       } catch (e) { /* no internet: nothing to add */ }
     })();
+    // The computer screen on the "My Linux desktop" card: changes by itself until a button is clicked.
+    (() => {
+      const pics = [...document.querySelectorAll("#rice .screen img")];
+      const tabs = [...document.querySelectorAll("#rice .screen-tabs button")];
+      const full = document.getElementById("rice-full");
+      let now = 0, timer;
+      const show = n => {
+        now = n;
+        pics.forEach((p, i) => p.classList.toggle("on", i === n));
+        tabs.forEach((t, i) => t.setAttribute("aria-pressed", i === n));
+        full.href = pics[n].getAttribute("src");
+      };
+      tabs.forEach((t, i) => t.addEventListener("click", () => { clearInterval(timer); show(i); }));
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((now + 1) % pics.length), 4000);
+    })();
+
     const items = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const io = new IntersectionObserver(entries => entries.forEach(e => {

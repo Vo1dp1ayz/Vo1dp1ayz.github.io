@@ -211,3 +211,17 @@ footer a:hover { color: var(--purple); }
 .price-note b { color: var(--text); }
 @media (max-width: 900px) { .prices { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .nav nav a[href="#process"] { display: none; } }
+
+/* ---- computer screen (my Linux desktop) ---- */
+.screen { display: grid; padding: 10px; background: #1d1d20; border-radius: 16px; box-shadow: 0 0 70px rgba(124, 58, 237, .28); }
+.screen img { grid-area: 1 / 1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 0; border-radius: 7px; opacity: 0; visibility: hidden; transition: opacity .9s, visibility .9s; }
+.screen img.on { opacity: 1; visibility: visible; }
+.screen-neck { width: 13%; height: 36px; margin: 0 auto; background: #1d1d20; }
+.screen-foot { width: 30%; height: 9px; margin: 0 auto; background: #29292d; border-radius: 8px 8px 0 0; }
+.screen-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+.screen-tabs button { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 15px; cursor: pointer; transition: color .2s, border-color .2s; }
+.screen-tabs button:hover, .screen-tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--purple); background: var(--purple-soft); }
+@media (max-width: 700px) { .screen { padding: 6px; border-radius: 11px; } .screen-neck { height: 20px; } .screen-tabs button { font-size: 13px; padding: 6px 12px; } }
+@media (prefers-reduced-motion: reduce) { .screen img { transition: none; } }
+@media (min-width: 901px) { #rice { grid-template-columns: 1fr 1.35fr; } }  /* pictures are on the right here, so give that side the room */
+.links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
