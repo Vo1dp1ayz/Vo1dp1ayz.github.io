@@ -23,19 +23,24 @@
   <header class="nav">
     <a class="logo" href="#top">Hunter<span>.</span></a>
     <nav>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#process">Process</a>
+      <!-- on phones these four go into a dropdown behind the "Jump to" button -->
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-links">Jump to <span aria-hidden="true">▾</span></button>
+      <div class="menu-links" id="menu-links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">Process</a>
+      </div>
       <a class="pill" href="#contact">Get in touch</a>
     </nav>
+    <span class="progress" aria-hidden="true"></span>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"></div>
       <p class="status"><span class="dot" aria-hidden="true"></span>Open for new projects</p>
-      <h1>I build websites and apps<br>that look good and <span class="accent">just work.</span></h1>
+      <h1>I build websites and apps <br>that look good and <span class="accent">just work.</span></h1>
       <p class="lead">Clean sites for small businesses, and custom tools for the jobs nobody else made one for. Fast, simple, and made to work on phones.</p>
       <div class="actions">
         <a class="btn" href="#contact">Start a project</a>
@@ -52,7 +57,15 @@
         <h2>Things I've built</h2>
       </div>
 
-      <article class="project reveal">
+      <nav class="jump" aria-label="Jump to a project">
+        <a href="#dropbeat">Dropbeat</a>
+        <a href="#rice">Linux desktop</a>
+        <a href="#sunday-crumb">Sunday Crumb</a>
+        <a href="#northside-cuts">Northside Cuts</a>
+        <a href="#sparkbridge">SparkBridge</a>
+      </nav>
+
+      <article class="project reveal" id="dropbeat">
         <div class="project-media">
           <img class="shot-main" src="img/dropbeat-library.webp" width="1276" height="856" alt="Dropbeat's music library with album covers" loading="lazy">
           <div class="shot-row">
@@ -109,7 +122,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" id="sunday-crumb">
         <div class="project-media">
           <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-cafe/" aria-label="Open the Sunday Crumb sample website">
             <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>sunday-crumb</b></span>
@@ -132,7 +145,7 @@
         </div>
       </article>
 
-      <article class="project project-flip reveal">
+      <article class="project project-flip reveal" id="northside-cuts">
         <div class="project-media">
           <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-barbershop/" aria-label="Open the Northside Cuts sample website">
             <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>northside-cuts</b></span>
@@ -155,7 +168,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project reveal" id="sparkbridge">
         <div class="project-media spark-media">
           <div class="spark-card">
             <img src="img/sparkbridge-icon.png" width="80" height="80" alt="SparkBridge icon">
@@ -280,6 +293,8 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -333,6 +348,64 @@
       };
       tabs.forEach((t, i) => t.addEventListener("click", () => { clearInterval(timer); show(i); }));
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((now + 1) % pics.length), 4000);
+    })();
+
+    // Light up the menu link for the part of the page you're reading, and show the "back to top" button
+    (() => {
+      const menu = document.querySelector(".nav nav");
+      const links = [...menu.querySelectorAll("a")];
+      const parts = links.map(a => document.querySelector(a.getAttribute("href")));
+      const toTop = document.querySelector(".to-top");
+      const jumps = [...document.querySelectorAll(".jump a")];
+      const cards = jumps.map(a => document.querySelector(a.getAttribute("href")));
+      const bar = document.querySelector(".progress");
+      let current, currentCard;
+
+      // "Next project" link at the bottom of each project card (the last one points to Services)
+      cards.forEach((card, i) => {
+        const a = document.createElement("a");
+        a.className = "next";
+        const next = jumps[i + 1];
+        a.href = next ? next.getAttribute("href") : "#services";
+        a.innerHTML = `Next: ${next ? next.textContent : "Services"} <span aria-hidden="true">↓</span>`;
+        card.querySelector(".project-text").append(a);
+      });
+
+      const update = () => {
+        let active = null;
+        parts.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * 0.35) active = links[i]; });
+        if (innerHeight + scrollY >= document.body.scrollHeight - 4) active = links[links.length - 1];
+        if (active !== current) {
+          links.forEach(a => a.classList.toggle("active", a === active));
+          current = active;
+        }
+        toTop.classList.toggle("show", scrollY > innerHeight);
+        // purple line under the top bar: how far down the page you are
+        const room = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${room > 0 ? Math.min(scrollY / room, 1) : 0})`;
+        // same idea for the project buttons
+        let card = null;
+        jumps.forEach((j, i) => { if (cards[i].getBoundingClientRect().top <= innerHeight * 0.4) card = j; });
+        if (card !== currentCard) {
+          jumps.forEach(j => j.classList.toggle("active", j === card));
+          const row = card && card.parentElement;
+          if (row && row.scrollWidth > row.clientWidth)
+            row.scrollTo({ left: card.offsetLeft - row.clientWidth / 2 + card.offsetWidth / 2, behavior: "smooth" });
+          currentCard = card;
+        }
+      };
+      addEventListener("scroll", update, { passive: true });
+
+      // phone dropdown: opens and closes with the Menu button, closes after you pick a link,
+      // tap somewhere else, or press Escape
+      const menuBtn = menu.querySelector(".menu-btn");
+      const menuLinks = document.getElementById("menu-links");
+      const setOpen = open => { menuLinks.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
+      menuBtn.addEventListener("click", () => setOpen(!menuLinks.classList.contains("open")));
+      menuLinks.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("click", e => { if (!menu.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+      update();
     })();
 
     const items = document.querySelectorAll(".reveal");

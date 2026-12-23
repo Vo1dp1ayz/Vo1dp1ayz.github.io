@@ -14,7 +14,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -40,7 +40,8 @@ ul { list-style: none; }
 .logo span { color: var(--purple); }
 .nav nav { display: flex; align-items: center; gap: 28px; font-size: 14.5px; color: var(--muted); }
 .nav nav a { transition: color .2s; }
-.nav nav a:hover { color: var(--text); }
+.nav nav a:hover, .nav nav a.active { color: var(--text); }
+.nav nav a.active:not(.pill) { box-shadow: 0 2px 0 var(--purple); }
 .nav .pill { color: #0a0a0a; background: var(--text); padding: 8px 16px; border-radius: 999px; font-weight: 600; }
 .nav .pill:hover { color: #0a0a0a; background: #fff; }
 
@@ -167,7 +168,6 @@ footer a:hover { color: var(--purple); }
   .cards, .steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .nav nav a:not(.pill) { display: none; }
   .chips { margin-top: 40px; }
   h1 br { display: none; }
 }
@@ -210,7 +210,6 @@ footer a:hover { color: var(--purple); }
 .price-note { margin-top: 22px; color: var(--muted); font-size: 15.5px; max-width: 760px; padding: 18px 20px; border-left: 3px solid var(--purple); background: var(--purple-soft); border-radius: 0 12px 12px 0; }
 .price-note b { color: var(--text); }
 @media (max-width: 900px) { .prices { grid-template-columns: 1fr; } }
-@media (max-width: 700px) { .nav nav a[href="#process"] { display: none; } }
 
 /* ---- computer screen (my Linux desktop) ---- */
 .screen { display: grid; padding: 10px; background: #1d1d20; border-radius: 16px; box-shadow: 0 0 70px rgba(124, 58, 237, .28); }
@@ -225,3 +224,71 @@ footer a:hover { color: var(--purple); }
 @media (prefers-reduced-motion: reduce) { .screen img { transition: none; } }
 @media (min-width: 901px) { #rice { grid-template-columns: 1fr 1.35fr; } }  /* pictures are on the right here, so give that side the room */
 .links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+
+/* ---- getting around the page ---- */
+/* project buttons: they stick under the top bar while you're looking at the work */
+.jump {
+  position: sticky; top: 72px; z-index: 10;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: -20px 0 28px; padding: 10px 0;
+  background: rgba(10, 10, 10, .8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex: none; font-size: 14px; color: var(--muted); padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; transition: color .2s, border-color .2s, background .2s; }
+.jump a:hover, .jump a.active { color: var(--text); border-color: var(--purple); background: var(--purple-soft); }
+.project { scroll-margin-top: 150px; }
+
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 30;
+  width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--panel-2); color: var(--purple); font-size: 20px; font-weight: 800;
+  border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s, transform .2s, border-color .2s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+.to-top:hover { border-color: var(--purple); }
+
+.menu-btn { display: none; }
+.menu-links { display: contents; }  /* on computers the links just sit in the top bar */
+
+/* phones: the four links go into a dropdown; "Get in touch" stays beside it */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 80px; }
+  .nav { padding-top: 12px; padding-bottom: 12px; }
+  .nav nav { gap: 8px; font-size: 14px; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 600; cursor: pointer;
+    color: var(--text); background: transparent; border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px; padding: 6px 14px;
+  }
+  .menu-btn span { color: var(--purple); transition: transform .2s; }
+  .menu-btn[aria-expanded="true"] { border-color: var(--purple); background: var(--purple-soft); }
+  .menu-btn[aria-expanded="true"] span { transform: rotate(180deg); }
+  .menu-links {
+    display: none; position: absolute; top: calc(100% + 8px); right: clamp(20px, 5vw, 56px);
+    min-width: 200px; padding: 8px; flex-direction: column;
+    background: #141414; border: 1px solid rgba(255, 255, 255, .14); border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
+  }
+  .menu-links.open { display: flex; }
+  .menu-links a { padding: 12px 14px; border-radius: 10px; font-size: 15px; color: var(--text); }
+  .menu-links a:hover, .menu-links a.active { background: var(--purple-soft); }
+  .nav .menu-links a.active:not(.pill) { color: var(--purple); box-shadow: none; }
+  .nav .pill { padding: 6px 14px; }
+  .project { scroll-margin-top: 140px; }
+  .jump { top: 60px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+}
+.progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--purple-deep), var(--purple));
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+.next {
+  display: inline-flex; gap: 6px; align-items: center; margin-top: 22px; padding-top: 16px;
+  border-top: 1px solid var(--line); width: 100%;
+  font-size: 14px; color: var(--muted); transition: color .2s;
+}
+.next span { color: var(--purple); transition: transform .2s; }
+.next:hover { color: var(--text); }
+.next:hover span { transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .to-top, .next span { transition: none; } }
