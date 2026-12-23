@@ -106,6 +106,13 @@ h3 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; }
 .link span { color: var(--purple); transition: transform .2s; }
 .link:hover span { transform: translateX(4px); }
 
+.site-frame { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0b0b0c; transition: transform .3s, border-color .3s; }
+.site-frame:hover { transform: translateY(-3px); border-color: rgba(167, 139, 250, .45); }
+.site-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: rgba(255, 255, 255, .04); border-bottom: 1px solid var(--line); }
+.site-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.site-bar b { margin: 0 auto; padding-right: 33px; font-weight: 400; font-size: 12px; color: var(--muted); }
+.site-view { display: block; position: relative; aspect-ratio: 16 / 10.5; overflow: hidden; --s: .4; }
+.site-view iframe { position: absolute; top: 0; left: 0; width: 1280px; height: calc(100% / var(--s)); border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; }
 .spark-media { aspect-ratio: 16 / 11; border-radius: 14px; display: grid; place-items: center; border: 1px solid var(--line);
   background:
     radial-gradient(360px 240px at 50% 45%, rgba(124, 58, 237, .3), transparent 70%),

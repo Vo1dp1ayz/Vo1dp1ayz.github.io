@@ -65,6 +65,29 @@
       </article>
 
       <article class="project project-flip reveal">
+        <div class="project-media">
+          <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-barbershop/" aria-label="Open the Northside Cuts sample website">
+            <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>northside-cuts</b></span>
+            <span class="site-view">
+              <iframe src="https://vo1dp1ayz.github.io/sample-barbershop/" title="Preview of the Northside Cuts sample website" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+            </span>
+          </a>
+        </div>
+        <div class="project-text">
+          <p class="kind">Website · HTML &amp; CSS</p>
+          <h3>Northside Cuts</h3>
+          <p>A sample website for a made-up barbershop, showing what a small business could get: clean, modern and easy to book from.</p>
+          <ul class="features">
+            <li>Light and dark mode switch</li>
+            <li>Gallery, team and prices</li>
+            <li>Booking form demo</li>
+            <li>Looks great on phones</li>
+          </ul>
+          <a class="link" href="https://vo1dp1ayz.github.io/sample-barbershop/">See the live site <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="project reveal">
         <div class="project-media spark-media">
           <div class="spark-card">
             <img src="img/sparkbridge-icon.png" width="80" height="80" alt="SparkBridge icon">
@@ -195,7 +218,10 @@
     // Your newest public GitHub projects show up under "More projects" by themselves.
     (async () => {
       const USER = "Vo1dp1ayz";
-      const FEATURED = ["dropbeat", "sparkbridge"];  // already shown above, by hand
+      document.querySelectorAll(".site-view").forEach(function (v) {
+        new ResizeObserver(function () { v.style.setProperty("--s", v.clientWidth / 1280); }).observe(v);
+      });
+      const FEATURED = ["dropbeat", "sparkbridge", "sample-barbershop"];  // already shown above, by hand
       try {
         const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`);
         if (!res.ok) return;  // GitHub busy or offline: the section just stays hidden
