@@ -66,6 +66,29 @@
 
       <article class="project project-flip reveal">
         <div class="project-media">
+          <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-cafe/" aria-label="Open the Sunday Crumb sample website">
+            <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>sunday-crumb</b></span>
+            <span class="site-view">
+              <iframe src="https://vo1dp1ayz.github.io/sample-cafe/" title="Preview of the Sunday Crumb sample website" loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+            </span>
+          </a>
+        </div>
+        <div class="project-text">
+          <p class="kind">Website · HTML, CSS &amp; JavaScript</p>
+          <h3>Sunday Crumb</h3>
+          <p>A sample website for a made-up neighborhood café. Calm, minimal design with everything a real café needs, plus online ordering.</p>
+          <ul class="features">
+            <li>Order ahead for pickup</li>
+            <li>Live "open now" sign and hours</li>
+            <li>Menu with vegan and gluten-free filters</li>
+            <li>Rewards sign-in and quick section jumping</li>
+          </ul>
+          <a class="link" href="https://vo1dp1ayz.github.io/sample-cafe/">See the live site <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-media">
           <a class="site-frame" href="https://vo1dp1ayz.github.io/sample-barbershop/" aria-label="Open the Northside Cuts sample website">
             <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><b>northside-cuts</b></span>
             <span class="site-view">
@@ -87,7 +110,7 @@
         </div>
       </article>
 
-      <article class="project reveal">
+      <article class="project project-flip reveal">
         <div class="project-media spark-media">
           <div class="spark-card">
             <img src="img/sparkbridge-icon.png" width="80" height="80" alt="SparkBridge icon">
@@ -221,7 +244,7 @@
       document.querySelectorAll(".site-view").forEach(function (v) {
         new ResizeObserver(function () { v.style.setProperty("--s", v.clientWidth / 1280); }).observe(v);
       });
-      const FEATURED = ["dropbeat", "sparkbridge", "sample-barbershop"];  // already shown above, by hand
+      const FEATURED = ["dropbeat", "sparkbridge", "sample-barbershop", "sample-cafe"];  // already shown above, by hand
       try {
         const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`);
         if (!res.ok) return;  // GitHub busy or offline: the section just stays hidden
