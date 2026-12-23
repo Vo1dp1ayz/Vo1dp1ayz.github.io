@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunter: websites and apps</title>
+  <meta name="description" content="I build clean websites for small businesses and custom apps that just work.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">Hunter<span>.</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a class="pill" href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open for new projects</p>
+      <h1>I build websites and apps<br>that look good and <span class="accent">just work.</span></h1>
+      <p class="lead">Clean sites for small businesses, and custom tools for the jobs nobody else made one for. Fast, simple, and made to work on phones.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#work">See my work</a>
+      </div>
+      <ul class="chips" aria-label="What I work with">
+        <li>Websites</li><li>Desktop apps</li><li>Browser extensions</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>Python</li><li>Linux</li>
+      </ul>
+    </section>
+
+    <section id="work" class="section">
+      <div class="head">
+        <p class="label">Selected work</p>
+        <h2>Things I've built</h2>
+      </div>
+
+      <article class="project reveal">
+        <div class="project-media">
+          <img class="shot-main" src="img/dropbeat-library.webp" width="1276" height="856" alt="Dropbeat's music library with album covers" loading="lazy">
+          <div class="shot-row">
+            <img src="img/dropbeat-lyrics.webp" width="1276" height="856" alt="Big cover mode with scrolling lyrics" loading="lazy">
+            <img src="img/dropbeat-equalizer.webp" width="641" height="434" alt="The equalizer" loading="lazy">
+          </div>
+        </div>
+        <div class="project-text">
+          <p class="kind">Desktop app · Python</p>
+          <h3>Dropbeat</h3>
+          <p>A music app for Linux. It keeps YouTube playlists downloaded with covers and song info, and sends them to your phone for offline listening.</p>
+          <ul class="features">
+            <li>10-band equalizer with genre presets</li>
+            <li>Lyrics that scroll along with the song</li>
+            <li>Send to a phone by Wi-Fi, USB or QR code</li>
+            <li>Works offline</li>
+          </ul>
+          <a class="link" href="https://github.com/Vo1dp1ayz/dropbeat">View on GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="project project-flip reveal">
+        <div class="project-media spark-media">
+          <div class="spark-card">
+            <img src="img/sparkbridge-icon.png" width="80" height="80" alt="SparkBridge icon">
+            <div class="spark-row"><span>SparkBridge</span><span class="switch" aria-hidden="true"></span></div>
+            <p>On · Claude can use your tabs</p>
+          </div>
+        </div>
+        <div class="project-text">
+          <p class="kind">Browser extension · JavaScript</p>
+          <h3>SparkBridge</h3>
+          <p>Lets an AI assistant use your browser tabs, only while you have it switched on. Built with safety first.</p>
+          <ul class="features">
+            <li>One switch turns it on and off</li>
+            <li>Won't capture passwords or card numbers</li>
+            <li>Block any site you want kept private</li>
+          </ul>
+          <a class="link" href="https://github.com/Vo1dp1ayz/sparkbridge">View on GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <!-- Filled in by the script at the bottom from your public GitHub projects.
+           To keep a project off this list, give it the topic "not-portfolio" on GitHub. -->
+      <div id="more-work" class="more-work" hidden>
+        <h3 class="more-title">More projects</h3>
+        <div class="repo-grid" id="repo-grid"></div>
+      </div>
+      <p class="all-link"><a class="link" href="https://github.com/Vo1dp1ayz?tab=repositories">See everything on GitHub <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section id="services" class="section">
+      <div class="head">
+        <p class="label">Services</p>
+        <h2>What I can make for you</h2>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+          </div>
+          <h3>Business websites</h3>
+          <p>Your hours, prices, photos and a way to reach you, on a page that looks great on phones, where most customers will see it.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+          </div>
+          <h3>Custom apps &amp; tools</h3>
+          <p>Doing the same thing by hand every day? I can build a small app or tool that does it for you.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+          </div>
+          <h3>Fixes &amp; refreshes</h3>
+          <p>Have a site that looks old or breaks on phones? I'll clean it up and make it fast again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="head">
+        <p class="label">Process</p>
+        <h2>How it works</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="n">01</span><h3>Tell me what you need</h3><p>Send a quick message about your business or idea. No tech words needed.</p></li>
+        <li class="reveal"><span class="n">02</span><h3>See a first version</h3><p>I show you something early, so you can say what to change.</p></li>
+        <li class="reveal"><span class="n">03</span><h3>Go live</h3><p>I put it online and show you how to update it yourself.</p></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact reveal">
+      <p class="label">Contact</p>
+      <h2>Have a project in mind?<br><span class="accent">Let's build it.</span></h2>
+      <p class="lead">Tell me about your business or idea, and I'll get back to you.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:hunterbuilds.dev@gmail.com">hunterbuilds.dev@gmail.com</a>
+        <a class="btn btn-ghost" href="https://github.com/Vo1dp1ayz">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Hunter</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Your newest public GitHub projects show up under "More projects" by themselves.
+    (async () => {
+      const USER = "Vo1dp1ayz";
+      const FEATURED = ["dropbeat", "sparkbridge"];  // already shown above, by hand
+      try {
+        const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`);
+        if (!res.ok) return;  // GitHub busy or offline: the section just stays hidden
+        const repos = (await res.json()).filter(r =>
+          !r.fork && !r.archived && !r.private &&
+          !FEATURED.includes(r.name.toLowerCase()) &&
+          r.name.toLowerCase() !== `${USER.toLowerCase()}.github.io` &&
+          !(r.topics || []).includes("not-portfolio"));
+        if (!repos.length) return;
+        const grid = document.getElementById("repo-grid");
+        for (const r of repos.slice(0, 6)) {
+          const a = document.createElement("a");
+          a.className = "repo"; a.href = r.html_url;
+          const cover = document.createElement("div");
+          cover.className = "repo-cover"; cover.setAttribute("aria-hidden", "true");
+          cover.textContent = r.name;
+          const body = document.createElement("div"); body.className = "repo-body";
+          const name = document.createElement("h4"); name.textContent = r.name;
+          const desc = document.createElement("p"); desc.textContent = r.description || "No description yet.";
+          const meta = document.createElement("span"); meta.className = "repo-meta";
+          meta.textContent = [r.language, r.stargazers_count ? `★ ${r.stargazers_count}` : ""].filter(Boolean).join("  ·  ");
+          body.append(name, desc, meta); a.append(cover, body); grid.append(a);
+        }
+        document.getElementById("more-work").hidden = false;
+      } catch (e) { /* no internet: nothing to add */ }
+    })();
+    const items = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("shown"); io.unobserve(e.target); }
+      }), { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(el => io.observe(el));
+    } else {
+      items.forEach(el => el.classList.add("shown"));
+    }
+  </script>
+</body>
+</html>
